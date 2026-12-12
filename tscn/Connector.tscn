@@ -1,9 +1,10 @@
-[gd_scene load_steps=38 format=3 uid="uid://5yq150fm6r0f"]
+[gd_scene load_steps=39 format=3 uid="uid://5yq150fm6r0f"]
 
 [ext_resource type="TileSet" uid="uid://bqs5ruk6pejpc" path="res://tiles/GroundTileset.tres" id="1_cqmf0"]
 [ext_resource type="TileSet" uid="uid://bjhy464dgbpg" path="res://tiles/ObjectsTileset.tres" id="2_frw7d"]
 [ext_resource type="PackedScene" uid="uid://dv7wem6ftpvdd" path="res://tscn/Player.tscn" id="3_1wsia"]
 [ext_resource type="PackedScene" uid="uid://ci8kga43aovsx" path="res://ui/DayNightOverlay.tscn" id="4_hd48n"]
+[ext_resource type="PackedScene" uid="uid://br3h0dcobhq4e" path="res://tscn/npcs/Ash.tscn" id="4_mtsq7"]
 [ext_resource type="PackedScene" uid="uid://d1qqa5bygrbsp" path="res://ui/HUD.tscn" id="5_f36mv"]
 [ext_resource type="PackedScene" uid="uid://ded2abuo15uwh" path="res://ui/DialogueUI.tscn" id="6_v2rab"]
 [ext_resource type="PackedScene" uid="uid://c5tput53xrui" path="res://ui/RainOverlay.tscn" id="7_y2j0d"]
@@ -58,7 +59,13 @@ format = 2
 layer_0/tile_data = PackedInt32Array(327661, 196613, 1, 327662, 131077, 0, 327663, 131077, 0, 327664, 131077, 0, 327665, 131077, 0, 327666, 131077, 0, 327667, 131077, 0, 327668, 131077, 0, 327669, 131077, 0, 327670, 131077, 0, 327671, 65541, 1, 327674, 5, 0, 196601, 5, 0, 327679, 5, 0, 262146, 196613, 1, 262147, 131077, 0, 262148, 131077, 0, 262149, 131077, 0, 262150, 131077, 0, 262151, 131077, 0, 262152, 131077, 0, 262153, 131077, 0, 262154, 131077, 0, 262155, 131077, 0, 262156, 65541, 1, 327677, 5, 0)
 
 [node name="Player" parent="." instance=ExtResource("3_1wsia")]
-position = Vector2(320, -77)
+position = Vector2(-519, 302)
+
+[node name="AshOverworld" parent="." instance=ExtResource("4_mtsq7")]
+position = Vector2(-386, 422)
+enable_idle_wander = false
+require_midnight_grace = true
+required_availability_flag = "ash_midnight_encounter_complete"
 
 [node name="DayNightOverlay" parent="." instance=ExtResource("4_hd48n")]
 
@@ -197,6 +204,20 @@ location_id = "connector"
 visible = false
 shape = SubResource("RectangleShape2D_p5ree")
 
+[node name="QuestLocation2" type="Area2D" parent="."]
+position = Vector2(-65.000015, 263.00003)
+scale = Vector2(67.59766, 67.59766)
+collision_mask = 3
+script = ExtResource("23_v2rab")
+location_id = "connector_midnight_ash"
+trigger_once_per_scene_entry = true
+require_midnight_grace = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="QuestLocation2"]
+position = Vector2(5.3108354, -1.1242998)
+scale = Vector2(0.5247038, 0.5247038)
+shape = SubResource("RectangleShape2D_p5ree")
+
 [node name="CutsceneMarkers" type="Node2D" parent="." groups=["cutscene_anchor"]]
 
 [node name="HeartIntro_Player" type="Marker2D" parent="CutsceneMarkers"]
@@ -265,3 +286,6 @@ position = Vector2(-69, 168)
 
 [node name="Rescue_AshEnd" type="Marker2D" parent="AshRescueCutscenePoints"]
 position = Vector2(-276, 254)
+
+[node name="Rescue_PlayerEnd" type="Marker2D" parent="AshRescueCutscenePoints"]
+position = Vector2(-508, 254)

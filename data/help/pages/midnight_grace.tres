@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="HelpBookPageData" load_steps=2 format=3 uid="uid://chlt285sok78p"]
+
+[ext_resource type="Script" uid="uid://ex3ariy65b4m" path="res://data/help/HelpBookPageData.gd" id="1_cpex6"]
+
+[resource]
+script = ExtResource("1_cpex6")
+page_id = "midnight_grace"
+title = "Midnight Grace"
+unlock_flag = "help_page:midnight_grace"
+locked_until_flag = true
+body = "When midnight arrives, the valley settles into its quiet hours. Time stops passing, and there's no need to hurry home.
+
+[b]What can I still do?[/b]
+Walk around, plant seeds, gather small items, ship goods, and explore the valley.
+
+[b]What must wait until morning?[/b]
+Strenuous work, such as chopping, mining, tilling, and watering by hand. Food and benches will no longer restore Energy.
+
+[b]Tip:[/b] Return home and sleep whenever you're ready to begin a new day.
+
+[i]The day's work is done. The night is yours.[/i]"
+metadata/_custom_type_script = "uid://ex3ariy65b4m"

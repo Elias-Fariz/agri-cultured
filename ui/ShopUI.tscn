@@ -42,6 +42,7 @@ text = "Close"
 layout_mode = 2
 
 [node name="LeftCol" type="VBoxContainer" parent="Panel/Margin/Root/BodyRow"]
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 
 [node name="ShopLabel" type="Label" parent="Panel/Margin/Root/BodyRow/LeftCol"]
@@ -54,7 +55,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="ShopWrap" type="FlowContainer" parent="Panel/Margin/Root/BodyRow/LeftCol/ShopScroll"]
-custom_minimum_size = Vector2(400, 400)
+custom_minimum_size = Vector2(700, 400)
 layout_mode = 2
 
 [node name="AddButton" type="Button" parent="Panel/Margin/Root/BodyRow/LeftCol"]

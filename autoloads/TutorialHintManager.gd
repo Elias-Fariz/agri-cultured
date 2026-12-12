@@ -70,8 +70,38 @@ var hints: Dictionary = {
 		"text": "Your scrapbook has something new.\nPress J to see what you've learned.",
 		"duration": 4.5,
 	},
+	
+	"midnight_grace": {
+		"text": "The valley has gone quiet.\nWork can wait until morning. Press H to learn more.",
+		"duration": 5.0,
+	},
 }
 
+func _ready() -> void:
+	if TimeManager == null:
+		return
+
+	if TimeManager.has_signal("midnight_grace_started"):
+		if not TimeManager.midnight_grace_started.is_connected(
+			_on_midnight_grace_started
+		):
+			TimeManager.midnight_grace_started.connect(
+				_on_midnight_grace_started
+			)
+
+func _on_midnight_grace_started() -> void:
+	# Unlock the permanent Help Book page on the first
+	# occasion the player experiences Midnight Grace.
+	if not GameState.has_flag("help_page:midnight_grace"):
+		GameState.set_flag(
+			"help_page:midnight_grace",
+			true
+		)
+	
+	request_hint_delayed(
+		"midnight_grace",
+		1.0
+	)
 
 # ---------------------------------------------------------
 # Public API

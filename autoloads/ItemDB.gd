@@ -13,41 +13,65 @@ func _ready() -> void:
 func load_items_from_folder() -> void:
 	items.clear()
 
-	var dir := DirAccess.open(ITEM_FOLDER)
-	if dir == null:
-		push_warning("ItemDB: Could not open folder: %s" % ITEM_FOLDER)
+	var file_names := ResourceLoader.list_directory(ITEM_FOLDER)
+
+	if file_names.is_empty():
+		push_warning(
+			"ItemDB: No resources found in folder: %s"
+			% ITEM_FOLDER
+		)
 		return
 
-	dir.list_dir_begin()
-	var file_name := dir.get_next()
-
-	while file_name != "":
-		# Skip folders
-		if dir.current_is_dir():
-			file_name = dir.get_next()
+	for file_name in file_names:
+		# ResourceLoader.list_directory() marks folders
+		# with a trailing slash.
+		if file_name.ends_with("/"):
 			continue
 
-		# Only load .tres (and optionally .res)
-		if file_name.get_extension().to_lower() in ["tres", "res"]:
-			var path := ITEM_FOLDER + "/" + file_name
-			var res := load(path)
+		var extension := file_name.get_extension().to_lower()
 
-			if res is ItemData:
-				var data := res as ItemData
-				if data.id.is_empty():
-					push_warning("ItemDB: ItemData at %s has empty id." % path)
-				elif items.has(data.id):
-					push_warning("ItemDB: Duplicate item id '%s' found at %s." % [data.id, path])
-				else:
-					items[data.id] = data
+		if extension not in ["tres", "res"]:
+			continue
+
+		var path := ITEM_FOLDER.path_join(file_name)
+
+		var res := ResourceLoader.load(path)
+
+		if res == null:
+			push_warning(
+				"ItemDB: Failed to load resource: %s"
+				% path
+			)
+			continue
+
+		if res is ItemData:
+			var data := res as ItemData
+
+			if data.id.strip_edges() == "":
+				push_warning(
+					"ItemDB: ItemData at %s has empty id."
+					% path
+				)
+
+			elif items.has(data.id):
+				push_warning(
+					"ItemDB: Duplicate item id '%s' found at %s."
+					% [data.id, path]
+				)
+
 			else:
-				push_warning("ItemDB: Resource at %s is not ItemData." % path)
+				items[data.id] = data
 
-		file_name = dir.get_next()
+		else:
+			push_warning(
+				"ItemDB: Resource at %s is not ItemData."
+				% path
+			)
 
-	dir.list_dir_end()
-
-	# print("ItemDB: Loaded items:", items.keys())
+	print(
+		"[ItemDB] Loaded %d items: %s"
+		% [items.size(), str(items.keys())]
+	)
 
 # --- Existing API (keep) ---
 func get_item(id: String) -> ItemData:

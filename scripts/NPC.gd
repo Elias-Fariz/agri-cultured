@@ -121,6 +121,13 @@ var _talked_block_by_npc: Dictionary = {}  # npc_id -> String "day:morning" etc.
 @export var available_from_day: int = 1
 @export var available_through_day: int = 0
 
+# Optional Midnight Grace restrictions.
+@export var require_midnight_grace: bool = false
+@export var block_during_midnight_grace: bool = false
+
+# Optional story progression requirement.
+@export var required_availability_flag: String = ""
+
 func _ready() -> void:
 	if not is_in_group("npc"):
 		add_to_group("npc")
@@ -153,7 +160,39 @@ func _ready() -> void:
 				_on_availability_day_changed
 			)
 
+		# Refresh when Midnight Grace begins.
+		if not TimeManager.midnight_grace_started.is_connected(
+			_on_availability_midnight_changed
+		):
+			TimeManager.midnight_grace_started.connect(
+				_on_availability_midnight_changed
+			)
+
+		# Refresh when Midnight Grace ends.
+		if not TimeManager.midnight_grace_ended.is_connected(
+			_on_availability_midnight_changed
+		):
+			TimeManager.midnight_grace_ended.connect(
+				_on_availability_midnight_changed
+			)
+	
+	if required_availability_flag.strip_edges() != "":
+		if not CutsceneDirector.cutscene_finished.is_connected(
+			_on_availability_cutscene_finished
+		):
+			CutsceneDirector.cutscene_finished.connect(
+				_on_availability_cutscene_finished
+			)
+	
 	_refresh_day_availability()
+
+func _on_availability_midnight_changed() -> void:
+	_refresh_day_availability()
+
+func _on_availability_cutscene_finished(
+	_cutscene_id: String
+) -> void:
+	_refresh_day_availability.call_deferred()
 
 func start_dialogue() -> void:
 	if not _is_available_today():
@@ -447,6 +486,9 @@ func _update_quest_icon() -> void:
 	quest_icon.visible = show
 
 func _show_overhead_chatter() -> void:
+	if not _is_available_today():
+		return
+	
 	if chatter_label == null:
 		return
 
@@ -628,6 +670,9 @@ func _on_wander_timer_timeout() -> void:
 	if not enable_idle_wander:
 		return
 
+	if not _is_available_today():
+		_schedule_next_wander()
+		return
 	# Don't wander if UI is open, etc.
 	if GameState.is_gameplay_locked():
 		_schedule_next_wander()
@@ -681,6 +726,17 @@ func _can_wander_to(world_pos: Vector2) -> bool:
 	return true
 
 func _on_quest_state_changed() -> void:
+	if required_availability_flag.strip_edges() != "":
+		if not CutsceneDirector.is_playing_cutscene():
+			_refresh_day_availability()
+
+	if _is_available_today():
+		_update_quest_icon()
+	elif quest_icon != null:
+		quest_icon.visible = false
+	if required_availability_flag.strip_edges() != "":
+		_refresh_day_availability()
+
 	_update_quest_icon()
 
 func _get_first_questdata_not_done() -> QuestData:
@@ -1237,9 +1293,18 @@ func _has_quest_critical_talk() -> bool:
 
 	return false
 
+# Can this overworld NPC currently be reused
+# as an actor in a cutscene?
+func can_be_reused_for_cutscene() -> bool:
+	return _is_available_today() and is_visible_in_tree()
+
 func _is_available_today() -> bool:
 	if TimeManager == null:
 		return true
+
+	# ---------------------------------------------------
+	# Day requirements
+	# ---------------------------------------------------
 
 	var current_day := int(TimeManager.day)
 
@@ -1254,6 +1319,33 @@ func _is_available_today() -> bool:
 		and current_day > available_through_day
 	):
 		return false
+
+	# ---------------------------------------------------
+	# Midnight Grace requirements
+	# ---------------------------------------------------
+
+	var midnight_grace := (
+		TimeManager.is_midnight_grace_active()
+	)
+
+	if require_midnight_grace and not midnight_grace:
+		return false
+
+	if block_during_midnight_grace and midnight_grace:
+		return false
+
+	# ---------------------------------------------------
+	# Optional story progression requirement
+	# ---------------------------------------------------
+
+	var flag := required_availability_flag.strip_edges()
+
+	if flag != "":
+		if GameState == null:
+			return false
+
+		if not GameState.has_flag(flag):
+			return false
 
 	return true
 

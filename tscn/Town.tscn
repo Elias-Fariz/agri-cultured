@@ -495,4 +495,7 @@ position = Vector2(704, 1456)
 [node name="SellBox" parent="." instance=ExtResource("64_c3e4w")]
 position = Vector2(1005, 248)
 
+[node name="Bench2" parent="." instance=ExtResource("39_ehdlx")]
+position = Vector2(609, 230)
+
 [editable path="Store"]

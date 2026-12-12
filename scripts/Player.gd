@@ -60,6 +60,12 @@ var dev_walk_speed_multiplier: float = 0.45
 
 var _dev_walk_enabled: bool = false
 
+# ------------------------------------------------------------
+# Resting / Bench state
+# ------------------------------------------------------------
+
+var is_resting: bool = false
+
 var _dev_camera_locked: bool = false
 var _dev_camera_locked_global_transform: Transform2D
 
@@ -174,7 +180,23 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
-	
+
+	# ------------------------------------------------------------
+	# Bench resting
+	# ------------------------------------------------------------
+	# Keep physics processing alive so:
+	# - camera continues updating
+	# - interaction cooldowns continue counting down
+	# - E can still be pressed to stand up
+	#
+	# Only movement itself is disabled.
+	# ------------------------------------------------------------
+	if is_resting:
+		velocity = Vector2.ZERO
+		_step_timer = 0.0
+		move_and_slide()
+		return
+
 	var input := Vector2(
 		Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
 		Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
@@ -1017,3 +1039,15 @@ func camera_set_cutscene_ignore_limits(
 		cam.limit_top = _cutscene_saved_limit_top
 		cam.limit_right = _cutscene_saved_limit_right
 		cam.limit_bottom = _cutscene_saved_limit_bottom
+
+func start_resting() -> void:
+	is_resting = true
+	velocity = Vector2.ZERO
+
+	# Stop footstep timing cleanly.
+	_step_timer = 0.0
+
+
+func stop_resting() -> void:
+	is_resting = false
+	velocity = Vector2.ZERO

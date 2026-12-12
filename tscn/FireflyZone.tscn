@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dulwhelxaxl6f"]
+
+[ext_resource type="Script" uid="uid://wf3sra7eo55g" path="res://scripts/FireflyZone.gd" id="1_xmqt4"]
+[ext_resource type="PackedScene" uid="uid://bjreintfwtaqy" path="res://tscn/Firefly.tscn" id="2_snc04"]
+
+[node name="FireflyZone" type="Node2D"]
+script = ExtResource("1_xmqt4")
+firefly_scene = ExtResource("2_snc04")
+spawn_size = Vector2(200, 120)
+
+[node name="SpawnArea" type="ReferenceRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0

@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://bjreintfwtaqy"]
+
+[ext_resource type="Texture2D" uid="uid://b7q154wmqtntx" path="res://art/luxa.org-opacity-changed-light-yellow-circle-md.png" id="1_grwcq"]
+[ext_resource type="Script" uid="uid://dorg11fui3c14" path="res://scripts/Firefly.gd" id="1_gxj5q"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gxj5q"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_48onl"]
+offsets = PackedFloat32Array(0, 0.33628318, 1)
+colors = PackedColorArray(1, 0.9607843, 0.8, 1, 1, 0.9018106, 0.62782896, 0.4, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gxj5q"]
+gradient = SubResource("Gradient_48onl")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Firefly" type="Node2D"]
+script = ExtResource("1_gxj5q")
+drift_radius = 12.0
+move_duration_min = 2.0
+move_duration_max = 5.0
+blink_duration_min = 0.8
+blink_duration_max = 2.5
+min_alpha = 0.03
+max_alpha = 0.95
+
+[node name="GlowSprite" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_gxj5q")
+scale = Vector2(0.063, 0.063)
+texture = ExtResource("1_grwcq")
+
+[node name="Light" type="PointLight2D" parent="."]
+energy = 0.3
+texture = SubResource("GradientTexture2D_gxj5q")
+texture_scale = 0.18

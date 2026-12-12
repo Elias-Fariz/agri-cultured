@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://dkq33eagm0g51"]
 
-[ext_resource type="Texture2D" uid="uid://b4cowvy1fjl83" path="res://art/gate-opened.png" id="1_6dnh5"]
 [ext_resource type="Script" uid="uid://bw34xwpfnu7eg" path="res://scripts/OldFarmSpigot.gd" id="1_26658"]
-[ext_resource type="Texture2D" uid="uid://bowco0r0qw2be" path="res://art/gate-closed.png" id="2_6f50h"]
+[ext_resource type="Texture2D" uid="uid://bxdym2xwh7gr6" path="res://art/broken_spigot.png" id="2_26658"]
+[ext_resource type="Texture2D" uid="uid://cav48agu1u1r1" path="res://art/fixed_spigot.png" id="3_4jcj6"]
 [ext_resource type="Texture2D" uid="uid://cb4ahea1tc0rn" path="res://art/sparkle.png" id="3_26658"]
 [ext_resource type="Script" uid="uid://bb61eeltwti6u" path="res://scripts/AppearOnDay.gd" id="4_6f50h"]
 
@@ -15,10 +15,10 @@ prompt_text = "E: Check"
 memory_scope = "farm"
 
 [node name="BrokenVisual" type="Sprite2D" parent="."]
-texture = ExtResource("1_6dnh5")
+texture = ExtResource("2_26658")
 
 [node name="RepairedVisual" type="Sprite2D" parent="."]
-texture = ExtResource("2_6f50h")
+texture = ExtResource("3_4jcj6")
 
 [node name="SparkleHint" type="Sprite2D" parent="."]
 position = Vector2(10, -10)

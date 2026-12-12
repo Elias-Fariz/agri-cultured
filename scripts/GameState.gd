@@ -136,10 +136,24 @@ func consume_item(item_id: String) -> bool:
 		data = ItemDb.get_item(item_id)
 
 	if data == null:
-		# print("consume_item: No ItemData found for:", item_id)
 		return _finish_consume_item(false)
 
 	var restore := int(data.energy_restore)
+
+	# ---------------------------------------------------------
+	# Midnight Grace
+	# ---------------------------------------------------------
+	# Energy-restoring food can't restart the workday after midnight.
+	#
+	# Buff-only foods may still be allowed later if we want them,
+	# so only block items that actually restore energy.
+	# ---------------------------------------------------------
+	if restore > 0 and not can_do_strenuous_action():
+		show_midnight_grace_hint(
+			"It's late. A little rest would do more good now."
+		)
+
+		return _finish_consume_item(false)
 
 	# Food effects are optional.
 	# Use data.get() so this does not explode if an older ItemData resource/script
@@ -624,6 +638,44 @@ func shipping_calculate_payout_breakdown() -> Dictionary:
 		"bonus": bonus,
 		"final": final_total,
 	}
+	
+# ----------------------------
+# Midnight Grace
+# ----------------------------
+
+var _midnight_grace_hint_block_until_msec: int = 0
+
+
+func can_do_strenuous_action() -> bool:
+	if TimeManager == null:
+		return true
+
+	if TimeManager.has_method("is_midnight_grace_active"):
+		return not bool(TimeManager.is_midnight_grace_active())
+
+	return true
+
+
+func show_midnight_grace_hint(
+	message: String = "It's late. That can wait until morning."
+) -> void:
+	var now := Time.get_ticks_msec()
+
+	# Don't spam the same message if the player keeps pressing Space.
+	if now < _midnight_grace_hint_block_until_msec:
+		return
+
+	_midnight_grace_hint_block_until_msec = now + 3000
+
+	if (
+		QuestEvents != null
+		and QuestEvents.has_signal("toast_requested")
+	):
+		QuestEvents.toast_requested.emit(
+			message,
+			"info",
+			2.5
+		)
 
 # ----------------------------
 # Energy / Stamina (NEW)

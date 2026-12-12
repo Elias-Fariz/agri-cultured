@@ -3,9 +3,12 @@ extends Node
 signal time_changed(minutes: int)
 signal day_changed(day: int)
 
+signal midnight_grace_started
+signal midnight_grace_ended
+
 @export var minutes_per_day: int = 24 * 60
-@export var start_minutes: int = 6 * 60  # 6:00 AM
-@export var minutes_per_real_second: float = 1.0  # tune later, 10 originally
+@export var start_minutes: int = 18 * 60  # 6:00 AM
+@export var minutes_per_real_second: float = 10.0  # tune later, 1 originally
 
 @export var morning_start_minutes: int = 6 * 60
 
@@ -22,7 +25,7 @@ enum TimeBlock { MORNING, DAY, EVENING, NIGHT }
 @export var evening_start_hour: int = 18
 @export var night_start_hour: int = 22
 
-@export var passout_hour: int = 0                # 2 AM
+@export var passout_hour: int = 0                # 12 AM
 @export var enable_passout: bool = true
 
 var _did_passout_today: bool = false
@@ -35,6 +38,18 @@ var _time_was_running_before_timeless: bool = true
 # These are separate from pause_time() so overlapping overlays/cutscenes
 # cannot accidentally resume time while another system still needs it paused.
 var _pause_lock_count: int = 0
+
+@export_category("Midnight Grace")
+
+# Alpha 03 experiment.
+# When enabled, reaching midnight freezes the clock but keeps gameplay active.
+# Turn this OFF to restore the old automatic-passout behavior.
+@export var enable_midnight_grace: bool = true
+
+# 24:00 = midnight in the unwrapped internal clock.
+@export var midnight_grace_start_minutes: int = 24 * 60
+
+var midnight_grace_active: bool = false
 
 @export_category("Passout Rescue")
 
@@ -63,23 +78,55 @@ func _process(delta: float) -> void:
 
 
 func advance_time(delta_minutes: float) -> void:
+	# Midnight Grace owns the clock until the player sleeps.
+	if midnight_grace_active:
+		return
+
 	minutes_float += delta_minutes
 	var new_minutes := int(minutes_float)
 
-	# Pass out at 2 AM (internally: 24:00 -> 26:00 window)
-	if enable_passout and not _did_passout_today and new_minutes >= _passout_cutoff_minutes():
+	# ---------------------------------------------------------
+	# Alpha 03: Midnight Grace
+	# ---------------------------------------------------------
+	# IMPORTANT:
+	# Check this BEFORE the old passout check.
+	#
+	# That means:
+	# - Grace ON  -> midnight becomes Midnight Grace.
+	# - Grace OFF -> the old passout system still works.
+	# ---------------------------------------------------------
+	if (
+		enable_midnight_grace
+		and new_minutes >= midnight_grace_start_minutes
+	):
+		_enter_midnight_grace()
+		return
+
+	# Old passout system stays completely intact.
+	if (
+		enable_passout
+		and not _did_passout_today
+		and new_minutes >= _passout_cutoff_minutes()
+	):
 		_did_passout_today = true
 		_trigger_passout()
 		return
 
-	# Only emit when visible time changes (VISIBLE time wraps at 24h)
+	# Only emit when visible time changes.
 	var display_minutes := new_minutes % minutes_per_day
+
 	if display_minutes != minutes:
 		minutes = display_minutes
 		emit_signal("time_changed", minutes)
 
 
 func start_new_day() -> void:
+	var was_in_midnight_grace := midnight_grace_active
+	midnight_grace_active = false
+
+	if was_in_midnight_grace:
+		midnight_grace_ended.emit()
+
 	day += 1
 	minutes_float = morning_start_minutes
 	minutes = int(minutes_float)
@@ -113,8 +160,12 @@ func start_new_day() -> void:
 
 
 func get_time_string() -> String:
+	if midnight_grace_active:
+		return "Midnight"
+
 	var h := minutes / 60
 	var m := minutes % 60
+
 	return "%02d:%02d" % [h, m]
 
 
@@ -128,8 +179,14 @@ func resume_time() -> void:
 		running = false
 		return
 
-	# Respect timeless zones too.
+	# Respect timeless zones.
 	if _timeless_lock_count > 0:
+		running = false
+		return
+
+	# Midnight Grace deliberately freezes world time
+	# while still allowing normal gameplay.
+	if midnight_grace_active:
 		running = false
 		return
 
@@ -399,3 +456,27 @@ func release_pause_lock() -> void:
 
 func has_pause_lock() -> bool:
 	return _pause_lock_count > 0
+
+func _enter_midnight_grace() -> void:
+	if midnight_grace_active:
+		return
+
+	midnight_grace_active = true
+
+	# Clamp exactly to midnight so we don't accidentally retain
+	# 24:01, 24:02, etc. internally.
+	minutes_float = float(midnight_grace_start_minutes)
+
+	# Visible clock wraps midnight to 00:00.
+	minutes = midnight_grace_start_minutes % minutes_per_day
+
+	emit_signal("time_changed", minutes)
+	midnight_grace_started.emit()
+
+	# Stop the CLOCK, not gameplay.
+	pause_time()
+
+	print("[MidnightGrace] Midnight Grace has begun.")
+
+func is_midnight_grace_active() -> bool:
+	return midnight_grace_active

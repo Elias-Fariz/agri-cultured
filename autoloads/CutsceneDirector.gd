@@ -580,16 +580,37 @@ func _ensure_npc_actor(scene: Node, actor: CutsceneActorData) -> Node:
 	return null
 
 func _find_npc_in_scene(npc_id: String) -> Node:
+	var scene := get_tree().current_scene
+
+	if scene == null:
+		return null
+
 	var npcs := get_tree().get_nodes_in_group("npc")
+
 	for n in npcs:
-		if n == null:
+		if n == null or not is_instance_valid(n):
 			continue
 
+		if n.is_queued_for_deletion():
+			continue
+
+		# Only search NPCs belonging to the current scene.
+		if n != scene and not scene.is_ancestor_of(n):
+			continue
+
+		# Do not reuse an unavailable overworld NPC.
+		# The director can spawn a temporary actor instead.
+		if n.has_method("can_be_reused_for_cutscene"):
+			if not bool(n.call("can_be_reused_for_cutscene")):
+				continue
+
+		# Existing NPC ID lookup.
 		if n.has_method("get_npc_id"):
 			if String(n.call("get_npc_id")) == npc_id:
 				return n
 
 		var v: Variant = n.get("npc_id")
+
 		if v != null and String(v) == npc_id:
 			return n
 

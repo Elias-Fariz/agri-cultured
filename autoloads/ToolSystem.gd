@@ -11,13 +11,28 @@ func tool_action(world: Node, player: Node) -> void:
 	if world == null or player == null:
 		return
 
-	# If gameplay is locked, do nothing (menus/dialogue/cutscenes)
+	# If gameplay is locked, do nothing.
 	if GameState.is_gameplay_locked():
 		return
 
-	# If exhausted, block tool use
+	# ---------------------------------------------------------
+	# Midnight Grace
+	# ---------------------------------------------------------
+	# The player may still walk, talk, ship items, inspect things,
+	# and use menus after midnight.
+	#
+	# But ordinary work with tools is finished for the night.
+	# ---------------------------------------------------------
+	if not GameState.can_do_strenuous_action():
+		# HAND interactions use the normal interact system,
+		# so don't bother the player with a warning here.
+		if int(GameState.current_tool) != int(GameState.ToolType.HAND):
+			GameState.show_midnight_grace_hint()
+
+		return
+
+	# If exhausted, block tool use.
 	if GameState.exhausted and GameState.energy <= 0:
-		# print("Too exhausted to use tools!")
 		return
 
 	# We rely on these being present (Farm already has them)
