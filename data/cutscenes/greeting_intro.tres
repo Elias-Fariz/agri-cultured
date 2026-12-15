@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CutsceneData" load_steps=63 format=3 uid="uid://c8bi3kh8p7lxt"]
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=104 format=3 uid="uid://c8bi3kh8p7lxt"]
 
 [ext_resource type="Script" uid="uid://b4pm6wxp5ivtk" path="res://data/cutscenes/CutsceneActorData.gd" id="1_ma2w5"]
 [ext_resource type="Script" uid="uid://cp2gtb0hckrrj" path="res://data/cutscenes/CutsceneEffectData.gd" id="2_r1wa0"]
@@ -10,6 +10,33 @@
 [ext_resource type="Resource" uid="uid://dc5tn3osodxit" path="res://data/quests/slice/tutorial_day1.tres" id="5_kir2k"]
 [ext_resource type="Script" uid="uid://dt1fjl76x6n5o" path="res://data/dialogue/DialogueBeatData.gd" id="6_2pgpd"]
 [ext_resource type="Script" uid="uid://clb3lhdggkt8d" path="res://data/dialogue/DialogueSequenceData.gd" id="7_cag78"]
+[ext_resource type="AudioStream" uid="uid://1xsnsny7qudq" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_01.WAV" id="10_15wmu"]
+[ext_resource type="AudioStream" uid="uid://bk1meyd1abuck" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_02.WAV" id="11_qvj8p"]
+[ext_resource type="AudioStream" uid="uid://b4abr11w3ryj2" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_03.WAV" id="12_shiby"]
+[ext_resource type="AudioStream" uid="uid://b0ffoxj3w56a7" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_04.WAV" id="14_168ns"]
+[ext_resource type="AudioStream" uid="uid://d173ip18hxjpo" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_05.WAV" id="15_svute"]
+[ext_resource type="AudioStream" uid="uid://kmrho6htktip" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_06.WAV" id="16_6er40"]
+[ext_resource type="AudioStream" uid="uid://cdn48fi1u6rdb" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_07.WAV" id="17_dx3ul"]
+[ext_resource type="AudioStream" uid="uid://dlm5jar5fri2x" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_08.WAV" id="18_ngyyp"]
+[ext_resource type="AudioStream" uid="uid://degrug2ba2vle" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_09.WAV" id="19_3r3to"]
+[ext_resource type="AudioStream" uid="uid://bc6iem7saxtmq" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_10.WAV" id="20_1f7un"]
+[ext_resource type="AudioStream" uid="uid://c8h0afqlwofgq" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_11.WAV" id="21_4h0gq"]
+[ext_resource type="AudioStream" uid="uid://vatcxijevnyd" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_12.WAV" id="22_mk0f3"]
+[ext_resource type="AudioStream" uid="uid://co5mtthm6gqys" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_13.WAV" id="23_dpki2"]
+[ext_resource type="AudioStream" uid="uid://nxgimg8ughid" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_14.WAV" id="24_qniw4"]
+[ext_resource type="AudioStream" uid="uid://ctm1rvnchrc3w" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_15.WAV" id="25_0o4my"]
+[ext_resource type="AudioStream" uid="uid://ceh5cr5wh5kit" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_16.WAV" id="26_enhtm"]
+[ext_resource type="AudioStream" uid="uid://dkmxvri15xl0y" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_17.WAV" id="27_6id15"]
+[ext_resource type="AudioStream" uid="uid://cek16n0uevfe2" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_18.WAV" id="28_tq3f1"]
+[ext_resource type="AudioStream" uid="uid://v7hqu67dmxu1" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_19.WAV" id="29_baylr"]
+[ext_resource type="AudioStream" uid="uid://gao0v6i8u5qx" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_20.WAV" id="30_vwya2"]
+[ext_resource type="AudioStream" uid="uid://dg3j2c3py804n" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_21.WAV" id="31_2fg4l"]
+[ext_resource type="AudioStream" uid="uid://dm6a1qp1s68ho" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_22.WAV" id="32_b3p6a"]
+[ext_resource type="AudioStream" uid="uid://cm7o0tvvgx5s" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_23.WAV" id="33_oyql4"]
+[ext_resource type="AudioStream" uid="uid://6fa6723egelh" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_24.WAV" id="34_28vkj"]
+[ext_resource type="AudioStream" uid="uid://djbxbv2konhgr" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_25.WAV" id="35_hc0yq"]
+[ext_resource type="AudioStream" uid="uid://cobhq7i6gujk1" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_26.WAV" id="36_b1ji2"]
+[ext_resource type="AudioStream" uid="uid://cowl3avjmbl52" path="res://audio/voice/mayor_greeting_cutscene/alder_greeting_27.WAV" id="37_4dwe8"]
 
 [sub_resource type="Resource" id="Resource_ma2w5"]
 script = ExtResource("1_ma2w5")
@@ -80,6 +107,7 @@ script = ExtResource("6_2pgpd")
 text = "Ah. There you are."
 speaker_id = "npc_mayor"
 speaker_name_override = "???"
+voice_clip = ExtResource("10_15wmu")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_occxa"]
@@ -87,6 +115,7 @@ script = ExtResource("6_2pgpd")
 text = "How did you sleep? You came by rather late last night. I hope the old house kept you warm enough."
 speaker_id = "npc_mayor"
 speaker_name_override = "???"
+voice_clip = ExtResource("11_qvj8p")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_27yug"]
@@ -94,6 +123,7 @@ script = ExtResource("6_2pgpd")
 text = "I was beginning to wonder whether you'd be awake before I finished my morning walk."
 speaker_id = "npc_mayor"
 speaker_name_override = "???"
+voice_clip = ExtResource("12_shiby")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_yopxa"]
@@ -111,12 +141,31 @@ metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 script = ExtResource("4_2pgpd")
 metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 
+[sub_resource type="Resource" id="Resource_t3ruk"]
+script = ExtResource("6_2pgpd")
+text = "Well... I imagine you'll be wanting the road again before long."
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("14_168ns")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_8v2im"]
+script = ExtResource("6_2pgpd")
+text = "If you're moving on this morning, I hope the weather treats you kindly."
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("15_svute")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_ue0o3"]
+script = ExtResource("7_cag78")
+beats = Array[ExtResource("6_2pgpd")]([SubResource("Resource_t3ruk"), SubResource("Resource_8v2im")])
+metadata/_custom_type_script = "uid://clb3lhdggkt8d"
+
 [sub_resource type="Resource" id="Resource_vp7ds"]
 script = ExtResource("4_2pgpd")
 step_type = 2
-speaker_actor_key = "mayor"
-speaker_name = "???"
-lines = Array[String](["Well... I imagine you'll be wanting the road again before long.", "If you're moving on this morning, I hope the weather treats you kindly."])
+dialogue_sequence = SubResource("Resource_ue0o3")
 metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 
 [sub_resource type="Resource" id="Resource_fbapq"]
@@ -131,12 +180,23 @@ step_type = 19
 narration_text = "You mention the strange voice you heard during the night."
 metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 
+[sub_resource type="Resource" id="Resource_wat7u"]
+script = ExtResource("6_2pgpd")
+text = "A voice?"
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("16_6er40")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_hytt0"]
+script = ExtResource("7_cag78")
+beats = Array[ExtResource("6_2pgpd")]([SubResource("Resource_wat7u")])
+metadata/_custom_type_script = "uid://clb3lhdggkt8d"
+
 [sub_resource type="Resource" id="Resource_law8i"]
 script = ExtResource("4_2pgpd")
 step_type = 2
-speaker_actor_key = "mayor"
-speaker_name = "???"
-lines = Array[String](["A voice?"])
+dialogue_sequence = SubResource("Resource_hytt0")
 metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 
 [sub_resource type="Resource" id="Resource_sqiqa"]
@@ -147,20 +207,58 @@ duration = 0.8
 overhead_text = "..."
 metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 
+[sub_resource type="Resource" id="Resource_fosty"]
+script = ExtResource("6_2pgpd")
+text = "Hmm..."
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("17_dx3ul")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_3ilmm"]
+script = ExtResource("6_2pgpd")
+text = "I may have an idea of what you've heard."
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("18_ngyyp")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_jkxb1"]
+script = ExtResource("7_cag78")
+beats = Array[ExtResource("6_2pgpd")]([SubResource("Resource_fosty"), SubResource("Resource_3ilmm")])
+metadata/_custom_type_script = "uid://clb3lhdggkt8d"
+
 [sub_resource type="Resource" id="Resource_mk68a"]
 script = ExtResource("4_2pgpd")
 step_type = 2
-speaker_actor_key = "mayor"
-speaker_name = "???"
-lines = Array[String](["Hmm...", "I may have an idea of what you've heard."])
+dialogue_sequence = SubResource("Resource_jkxb1")
 metadata/_custom_type_script = "uid://0k0f68wqa7mm"
+
+[sub_resource type="Resource" id="Resource_rwnit"]
+script = ExtResource("6_2pgpd")
+text = "There are old stories about this valley. Older than most of the houses still standing."
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("19_3r3to")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_o8eax"]
+script = ExtResource("6_2pgpd")
+text = "But I would rather not turn an old story into an answer before we know what we're looking for."
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("20_1f7un")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_w1i2v"]
+script = ExtResource("7_cag78")
+beats = Array[ExtResource("6_2pgpd")]([SubResource("Resource_rwnit"), SubResource("Resource_o8eax")])
+metadata/_custom_type_script = "uid://clb3lhdggkt8d"
 
 [sub_resource type="Resource" id="Resource_ybhbr"]
 script = ExtResource("4_2pgpd")
 step_type = 2
-speaker_actor_key = "mayor"
-speaker_name = "???"
-lines = Array[String](["There are old stories about this valley. Older than most of the houses still standing.", "But I would rather not turn an old story into an answer before we know what we're looking for."])
+dialogue_sequence = SubResource("Resource_w1i2v")
 metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 
 [sub_resource type="Resource" id="Resource_ylt7b"]
@@ -169,12 +267,39 @@ step_type = 19
 narration_text = "You tell him you'd like to stay for a little while and find out for yourself."
 metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 
+[sub_resource type="Resource" id="Resource_gi20h"]
+script = ExtResource("6_2pgpd")
+text = "Then stay."
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("21_4h0gq")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_832r3"]
+script = ExtResource("6_2pgpd")
+text = "There's no harm in giving yourself a little time."
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("22_mk0f3")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_ttssu"]
+script = ExtResource("6_2pgpd")
+text = "If the valley has something to say, perhaps you'll hear it more clearly once you've had a chance to settle in."
+speaker_id = "npc_mayor"
+speaker_name_override = "???"
+voice_clip = ExtResource("23_dpki2")
+metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
+
+[sub_resource type="Resource" id="Resource_ebfrj"]
+script = ExtResource("7_cag78")
+beats = Array[ExtResource("6_2pgpd")]([SubResource("Resource_gi20h"), SubResource("Resource_832r3"), SubResource("Resource_ttssu")])
+metadata/_custom_type_script = "uid://clb3lhdggkt8d"
+
 [sub_resource type="Resource" id="Resource_js58o"]
 script = ExtResource("4_2pgpd")
 step_type = 2
-speaker_actor_key = "mayor"
-speaker_name = "???"
-lines = Array[String](["Then stay.", "There's no harm in giving yourself a little time.", "If the valley has something to say, perhaps you'll hear it more clearly once you've had a chance to settle in."])
+dialogue_sequence = SubResource("Resource_ebfrj")
 metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 
 [sub_resource type="Resource" id="Resource_nvnr7"]
@@ -182,23 +307,19 @@ script = ExtResource("6_2pgpd")
 text = "Ah... and if we're to be neighbors, I suppose I ought to introduce myself properly."
 speaker_id = "npc_mayor"
 speaker_name_override = "???"
+voice_clip = ExtResource("24_qniw4")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_qslkh"]
 script = ExtResource("6_2pgpd")
 text = "Alder. Mayor Alder, if we're being official about it."
 speaker_id = "npc_mayor"
-metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
-
-[sub_resource type="Resource" id="Resource_et8yo"]
-script = ExtResource("6_2pgpd")
-text = "We rarely are."
-speaker_id = "npc_mayor"
+voice_clip = ExtResource("25_0o4my")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_m7dle"]
 script = ExtResource("7_cag78")
-beats = Array[ExtResource("6_2pgpd")]([SubResource("Resource_nvnr7"), SubResource("Resource_qslkh"), SubResource("Resource_et8yo")])
+beats = Array[ExtResource("6_2pgpd")]([SubResource("Resource_nvnr7"), SubResource("Resource_qslkh")])
 metadata/_custom_type_script = "uid://clb3lhdggkt8d"
 
 [sub_resource type="Resource" id="Resource_28f6d"]
@@ -211,30 +332,35 @@ metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 script = ExtResource("6_2pgpd")
 text = "No one's lived in the old mansion for some time, but we keep it mended as best we can."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("26_enhtm")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_rjh87"]
 script = ExtResource("6_2pgpd")
 text = "If you're comfortable there, you're welcome to use it for as long as you'd like."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("27_6id15")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_15wmu"]
 script = ExtResource("6_2pgpd")
 text = "There's an old growing plot beside the house, too."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("28_tq3f1")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_qvj8p"]
 script = ExtResource("6_2pgpd")
 text = "It hasn't seen much work lately... but the soil still looks willing."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("29_baylr")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_shiby"]
 script = ExtResource("6_2pgpd")
 text = "If you're staying awhile, growing something might be a pleasant way to settle in."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("30_vwya2")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_es66d"]
@@ -252,18 +378,21 @@ metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 script = ExtResource("6_2pgpd")
 text = "You'll find Tansy's general store east of here."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("31_2fg4l")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_svute"]
 script = ExtResource("6_2pgpd")
 text = "They should have seeds for sale."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("32_b3p6a")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_6er40"]
 script = ExtResource("6_2pgpd")
 text = "And unless my memory has finally betrayed me, there's a box of old tools somewhere in that shop that could use a new home."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("33_oyql4")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_dx3ul"]
@@ -287,18 +416,21 @@ metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 script = ExtResource("6_2pgpd")
 text = "Here. It isn't much, but it should help you get started."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("34_28vkj")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_4h0gq"]
 script = ExtResource("6_2pgpd")
 text = "The town is just east along the path."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("35_hc0yq")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_mk0f3"]
 script = ExtResource("6_2pgpd")
 text = "Take your time. Tansy's not going anywhere."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("36_b1ji2")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_dpki2"]
@@ -316,6 +448,7 @@ metadata/_custom_type_script = "uid://0k0f68wqa7mm"
 script = ExtResource("6_2pgpd")
 text = "We're a small bunch... but I think you'll find there's room here for one more."
 speaker_id = "npc_mayor"
+voice_clip = ExtResource("37_4dwe8")
 metadata/_custom_type_script = "uid://dt1fjl76x6n5o"
 
 [sub_resource type="Resource" id="Resource_enhtm"]

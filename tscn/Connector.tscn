@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://5yq150fm6r0f"]
+[gd_scene load_steps=40 format=3 uid="uid://5yq150fm6r0f"]
 
 [ext_resource type="TileSet" uid="uid://bqs5ruk6pejpc" path="res://tiles/GroundTileset.tres" id="1_cqmf0"]
 [ext_resource type="TileSet" uid="uid://bjhy464dgbpg" path="res://tiles/ObjectsTileset.tres" id="2_frw7d"]
@@ -30,10 +30,11 @@
 [ext_resource type="PackedScene" uid="uid://cfyepca1wp5kc" path="res://tscn/Flower.tscn" id="22_f36mv"]
 [ext_resource type="PackedScene" uid="uid://bvd5j6e6uh5s2" path="res://ui/ScrapbookOverlay.tscn" id="23_a4fbk"]
 [ext_resource type="Script" uid="uid://b7n4wv6k3k33k" path="res://scripts/QuestLocation.gd" id="23_v2rab"]
-[ext_resource type="Texture2D" uid="uid://bwudms0hgr4q7" path="res://art/grass.png" id="26_5h8gf"]
 [ext_resource type="PackedScene" uid="uid://cx73f4neh8tq" path="res://tscn/StreetLamp.tscn" id="27_ct6gm"]
 [ext_resource type="PackedScene" uid="uid://dsefxlv6x3h0c" path="res://ui/DayNightModulate.tscn" id="28_s17u3"]
 [ext_resource type="PackedScene" uid="uid://dxoihtjkpdrg2" path="res://tscn/SignPost.tscn" id="30_5m5vv"]
+[ext_resource type="Texture2D" uid="uid://bpngvow4lgpax" path="res://art/bush.png" id="31_mtsq7"]
+[ext_resource type="PackedScene" uid="uid://db3fa8eurisd7" path="res://tscn/FireflyLayer.tscn" id="35_s3fwc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y2j0d"]
 
@@ -239,10 +240,11 @@ position = Vector2(-62, 161)
 position = Vector2(-62, -23)
 
 [node name="BlockerVisual" type="Node2D" parent="."]
-position = Vector2(-126, -142)
+position = Vector2(-56, -156)
 
 [node name="BlockerVisual" type="Sprite2D" parent="BlockerVisual"]
-texture = ExtResource("26_5h8gf")
+scale = Vector2(0.11829896, 0.11829896)
+texture = ExtResource("31_mtsq7")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="BlockerVisual"]
 
@@ -289,3 +291,18 @@ position = Vector2(-276, 254)
 
 [node name="Rescue_PlayerEnd" type="Marker2D" parent="AshRescueCutscenePoints"]
 position = Vector2(-508, 254)
+
+[node name="FireflyLayer" parent="." groups=["firefly_layer"] instance=ExtResource("35_s3fwc")]
+position = Vector2(-77, 265)
+
+[node name="FireflyZone" parent="FireflyLayer" index="0"]
+position = Vector2(-180, -69)
+firefly_count = 4
+
+[node name="FireflyZone2" parent="FireflyLayer" index="1"]
+position = Vector2(-6, -352)
+
+[node name="FireflyZone3" parent="FireflyLayer" index="2"]
+position = Vector2(273, -50)
+
+[editable path="FireflyLayer"]

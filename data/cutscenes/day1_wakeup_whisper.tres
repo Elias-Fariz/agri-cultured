@@ -69,5 +69,4 @@ skip_final_fade_cycle = true
 actors = Array[ExtResource("1_ldnrc")]([SubResource("Resource_vya3n")])
 markers = SubResource("Resource_m6fwo")
 steps = Array[ExtResource("7_nct0p")]([SubResource("Resource_4g36g"), SubResource("Resource_a834a"), SubResource("Resource_ldnrc"), SubResource("Resource_l2p1j"), SubResource("Resource_qtnw1")])
-reward_flags = Array[String](["help_page:friendship"])
 metadata/_custom_type_script = "uid://camo0lur1qm85"

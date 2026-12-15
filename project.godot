@@ -10,7 +10,9 @@ config_version=5
 
 [application]
 
-config/name="AgriCultured"
+config/name="Heart Root"
+config/description="Heart Root — Alpha Playtest 03"
+config/version="0.3.0"
 run/main_scene="uid://bjx6v0gjfwt2h"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"

@@ -93,6 +93,32 @@ const CHARACTER_CARD_SCENE := preload("res://tscn/ScrapbookCharacterCard.tscn")
 	$Panel/MarginContainer/Root/HintLabel
 )
 
+# ---------------------------------------------------------
+# Illustrated book presentation
+# ---------------------------------------------------------
+
+@onready var book_texture: TextureRect = (
+	$Panel/BookTexture
+)
+
+@onready var book_animation: AnimationPlayer = (
+	$Panel/AnimationPlayer
+)
+
+@onready var book_content: Control = (
+	$Panel/MarginContainer/Root
+)
+
+@onready var transition_blocker: Control = (
+	$Panel/TransitionBlocker
+)
+
+const BOOK_IDLE_TEXTURE := preload(
+	"res://art/ui/scrapbook/scrapbook-01.png"
+)
+
+var _page_transition_active: bool = false
+
 var _current_character: ScrapbookCharacterData = null
 var _current_section: ScrapbookSectionData = null
 
@@ -103,9 +129,15 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
-	close_button.pressed.connect(hide_overlay)
-	back_to_index_button.pressed.connect(_show_index)
-	back_to_character_button.pressed.connect(_show_character_view)
+	close_button.pressed.connect(
+		_request_close_scrapbook
+	)
+	back_to_index_button.pressed.connect(
+		_animate_back_to_index
+	)
+	back_to_character_button.pressed.connect(
+		_animate_back_to_character
+	)
 
 	title_label.text = "Scrapbook"
 	close_button.text = "Close"
@@ -114,11 +146,27 @@ func _ready() -> void:
 	entry_body_text.bbcode_enabled = true
 
 	_show_index()
+	
+	transition_blocker.hide()
+	book_texture.texture = BOOK_IDLE_TEXTURE
 
 
 func open_scrapbook() -> void:
-	_build_character_index()
+	if _page_transition_active:
+		return
+
+	# Reset the illustrated book.
+	book_animation.stop()
+	book_texture.texture = BOOK_IDLE_TEXTURE
+
+	book_content.modulate.a = 1.0
+	book_content.show()
+
+	transition_blocker.hide()
+
+	# Restore the ordinary character index.
 	_show_index()
+
 	show_overlay()
 
 	await get_tree().process_frame
@@ -128,8 +176,11 @@ func open_scrapbook() -> void:
 
 
 func toggle_scrapbook() -> void:
+	if _page_transition_active:
+		return
+
 	if is_open():
-		hide_overlay()
+		_request_close_scrapbook()
 	else:
 		open_scrapbook()
 
@@ -145,7 +196,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_pressed("ui_cancel"):
-		hide_overlay()
+		_request_close_scrapbook()
 		get_viewport().set_input_as_handled()
 
 
@@ -186,7 +237,7 @@ func _build_character_index() -> void:
 
 		if character.is_met():
 			card.pressed.connect(
-				_open_character.bind(character)
+				_animate_open_character.bind(character)
 			)
 
 func _make_known_character_button_text(
@@ -273,12 +324,13 @@ func _build_section_buttons(
 			continue
 
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(250, 42)
+		button.custom_minimum_size = Vector2(0, 30)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 		if section.is_unlocked():
 			button.text = section.display_name
 			button.pressed.connect(
-				_open_section.bind(section)
+				_animate_open_section.bind(section)
 			)
 		else:
 			button.text = section.display_name + "  🔒"
@@ -341,7 +393,7 @@ func _build_entry_buttons(
 		var button := Button.new()
 
 		button.text = entry.title
-		button.custom_minimum_size = Vector2(0, 44)
+		button.custom_minimum_size = Vector2(0, 30)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 		if entry.icon != null:
@@ -357,6 +409,9 @@ func _build_entry_buttons(
 func _show_entry(
 	entry: ScrapbookEntryData
 ) -> void:
+	if _page_transition_active:
+		return
+	
 	if entry == null:
 		return
 
@@ -397,4 +452,119 @@ func _get_friendship_value(
 
 func _clear_children(node: Node) -> void:
 	for child in node.get_children():
+		node.remove_child(child)
 		child.queue_free()
+
+# ---------------------------------------------------------
+# Animated page transitions
+# ---------------------------------------------------------
+
+func _transition_page(
+	animation_name: String,
+	change_content: Callable
+) -> void:
+
+	if _page_transition_active:
+		return
+
+	if not is_open():
+		return
+
+	if not book_animation.has_animation(animation_name):
+		push_warning(
+			"Scrapbook: Missing animation " + animation_name
+		)
+		change_content.call()
+		return
+
+	_page_transition_active = true
+
+	transition_blocker.show()
+	transition_blocker.grab_focus()
+
+	# 1. Fade away the old page information.
+	var fade_out := create_tween()
+
+	fade_out.tween_property(
+		book_content,
+		"modulate:a",
+		0.0,
+		0.10
+	)
+
+	await fade_out.finished
+
+	book_content.hide()
+
+	# 2. Turn the illustrated page.
+	book_animation.play(animation_name, -1.0, 1.25)
+
+	await book_animation.animation_finished
+
+	# 3. Replace the old information.
+	change_content.call()
+
+	# 4. Reveal the new page.
+	book_content.modulate.a = 0.0
+	book_content.show()
+
+	var fade_in := create_tween()
+
+	fade_in.tween_property(
+		book_content,
+		"modulate:a",
+		1.0,
+		0.15
+	)
+
+	await fade_in.finished
+
+	transition_blocker.hide()
+
+	_page_transition_active = false
+
+func _animate_open_character(
+	character: ScrapbookCharacterData
+) -> void:
+	if character == null:
+		return
+
+	await _transition_page(
+		"flip_forward",
+		_open_character.bind(character)
+	)
+
+
+func _animate_open_section(
+	section: ScrapbookSectionData
+) -> void:
+	if section == null:
+		return
+
+	if _current_character == null:
+		return
+
+	await _transition_page(
+		"flip_forward",
+		_open_section.bind(section)
+	)
+
+
+func _animate_back_to_index() -> void:
+	await _transition_page(
+		"flip_backward",
+		_show_index
+	)
+
+
+func _animate_back_to_character() -> void:
+	await _transition_page(
+		"flip_backward",
+		_show_character_view
+	)
+
+func _request_close_scrapbook() -> void:
+	if _page_transition_active:
+		return
+
+	hide_overlay()

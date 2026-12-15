@@ -1,4 +1,4 @@
-[gd_scene load_steps=83 format=3 uid="uid://cwspce5y4tb13"]
+[gd_scene load_steps=84 format=3 uid="uid://cwspce5y4tb13"]
 
 [ext_resource type="TileSet" uid="uid://bqs5ruk6pejpc" path="res://tiles/GroundTileset.tres" id="1_vkoen"]
 [ext_resource type="Script" uid="uid://bywlb7k2vtqr" path="res://scripts/ValleyHeart.gd" id="1_ye5kf"]
@@ -67,6 +67,7 @@
 [ext_resource type="Script" uid="uid://b7n4wv6k3k33k" path="res://scripts/QuestLocation.gd" id="64_orr64"]
 [ext_resource type="Script" uid="uid://b6e88und28hko" path="res://scripts/SliceEndTrigger.gd" id="65_5pdgc"]
 [ext_resource type="PackedScene" uid="uid://cfpgu03gpauoq" path="res://ui/SliceEndOverlay.tscn" id="66_xslpg"]
+[ext_resource type="PackedScene" uid="uid://db3fa8eurisd7" path="res://tscn/FireflyLayer.tscn" id="68_22jo7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qprux"]
 texture = ExtResource("2_05sqv")
@@ -540,3 +541,20 @@ script = ExtResource("65_5pdgc")
 slice_end_overlay_path = NodePath("../SliceEndOverlay")
 
 [node name="SliceEndOverlay" parent="." instance=ExtResource("66_xslpg")]
+
+[node name="FireflyLayer2" parent="." groups=["firefly_layer"] instance=ExtResource("68_22jo7")]
+position = Vector2(114, 371)
+
+[node name="FireflyZone" parent="FireflyLayer2" index="0"]
+position = Vector2(81, -162)
+firefly_count = 4
+
+[node name="FireflyZone2" parent="FireflyLayer2" index="1"]
+position = Vector2(481, 1457)
+firefly_count = 2
+
+[node name="FireflyZone3" parent="FireflyLayer2" index="2"]
+position = Vector2(-1266, 1183)
+firefly_count = 4
+
+[editable path="FireflyLayer2"]

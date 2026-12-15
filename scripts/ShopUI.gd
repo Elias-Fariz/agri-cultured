@@ -141,6 +141,7 @@ func _get_item_icon(item_id: String) -> Texture2D:
 # -------------------------------------------------------------------
 func _clear_children(n: Node) -> void:
 	for c in n.get_children():
+		n.remove_child(c)
 		c.queue_free()
 
 func _refresh_shop() -> void:

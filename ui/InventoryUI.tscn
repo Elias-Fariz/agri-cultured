@@ -1,11 +1,74 @@
-[gd_scene load_steps=2 format=3 uid="uid://dtrn2d385g5ul"]
+[gd_scene load_steps=15 format=3 uid="uid://dtrn2d385g5ul"]
 
 [ext_resource type="Script" uid="uid://dlvlsny2mv821" path="res://scripts/InventoryUI.gd" id="1_w7o80"]
+[ext_resource type="Texture2D" uid="uid://ba6j6qflm51lu" path="res://art/ui/backpack/backpack-06.png" id="2_slklx"]
+[ext_resource type="Texture2D" uid="uid://ct6inc1cu8ko0" path="res://art/ui/backpack/backpack-01.png" id="2_uddj1"]
+[ext_resource type="Texture2D" uid="uid://c8y1kacy0h0e2" path="res://art/ui/backpack/backpack-07.png" id="3_ens2f"]
+[ext_resource type="Texture2D" uid="uid://d1qum2bc2fio" path="res://art/ui/backpack/backpack-08.png" id="4_l4y1k"]
+[ext_resource type="Texture2D" uid="uid://d4mq3la1frvpu" path="res://art/ui/backpack/backpack-09.png" id="5_2auw4"]
+[ext_resource type="Texture2D" uid="uid://da4fhm5y3u7g5" path="res://art/ui/backpack/backpack-02.png" id="7_suwmy"]
+[ext_resource type="Texture2D" uid="uid://5ihj3wis3efa" path="res://art/ui/backpack/backpack-03.png" id="8_haq8s"]
+[ext_resource type="Texture2D" uid="uid://bwrysa4goqjch" path="res://art/ui/backpack/backpack-04.png" id="9_8sb3w"]
+[ext_resource type="Texture2D" uid="uid://cnnkbr731pf3q" path="res://art/ui/backpack/backpack-05.png" id="10_uniot"]
+
+[sub_resource type="Animation" id="Animation_suwmy"]
+resource_name = "zip_open"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackpackRoot/BackpackTexture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.18, 0.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_slklx"), ExtResource("3_ens2f"), ExtResource("4_l4y1k"), ExtResource("5_2auw4"), ExtResource("2_uddj1")]
+}
+
+[sub_resource type="Animation" id="Animation_haq8s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackpackRoot/BackpackTexture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_slklx")]
+}
+
+[sub_resource type="Animation" id="Animation_j2d4d"]
+resource_name = "zip_close"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackpackRoot/BackpackTexture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.18, 0.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_uddj1"), ExtResource("7_suwmy"), ExtResource("8_haq8s"), ExtResource("9_8sb3w"), ExtResource("10_uniot")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8sb3w"]
+_data = {
+&"RESET": SubResource("Animation_haq8s"),
+&"zip_close": SubResource("Animation_j2d4d"),
+&"zip_open": SubResource("Animation_suwmy")
+}
 
 [node name="InventoryUI" type="CanvasLayer"]
 script = ExtResource("1_w7o80")
-slot_count = 20
-columns = 5
+backpack_open_texture = ExtResource("2_uddj1")
+backpack_closed_texture = ExtResource("10_uniot")
 visual_node_path = NodePath("Panel")
 start_visible_in_game = false
 is_modal = true
@@ -22,7 +85,82 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+[node name="BackpackRoot" type="Control" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackpackTexture" type="TextureRect" parent="Panel/BackpackRoot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+mouse_filter = 2
+texture = ExtResource("2_slklx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/BackpackRoot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -185.0
+offset_right = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="Inventory" type="Label" parent="Panel/BackpackRoot/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/BackpackRoot/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Panel/BackpackRoot/VBoxContainer/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 4
+
+[node name="ControlsHint" type="Label" parent="Panel/BackpackRoot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = 163.0
+offset_right = 130.0
+offset_bottom = 213.0
+theme_override_colors/font_color = Color(0.34901962, 0.2509804, 0.1254902, 1)
+theme_override_font_sizes/font_size = 12
+text = "E / Space: Use item
+T / Esc: Close"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TransitionBlocker" type="Control" parent="Panel"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,13 +168,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Inventory" type="Label" parent="Panel/VBoxContainer"]
-layout_mode = 2
-
-[node name="Scroll" type="ScrollContainer" parent="Panel/VBoxContainer"]
-custom_minimum_size = Vector2(1152, 648)
-layout_mode = 2
-
-[node name="Grid" type="GridContainer" parent="Panel/VBoxContainer/Scroll"]
-layout_mode = 2
-columns = 6
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Panel"]
+libraries = {
+&"": SubResource("AnimationLibrary_8sb3w")
+}

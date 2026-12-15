@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dxxl004e3w51y" path="res://scripts/ToolBeltUI.gd" id="1_hk658"]
 
 [node name="ToolBeltUI" type="CanvasLayer" groups=["devlog_hide_ui"]]
-layer = 10
+layer = 2
 script = ExtResource("1_hk658")
 visual_node_path = NodePath("Visuals")
 

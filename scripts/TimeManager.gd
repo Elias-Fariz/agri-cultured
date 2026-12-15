@@ -7,8 +7,8 @@ signal midnight_grace_started
 signal midnight_grace_ended
 
 @export var minutes_per_day: int = 24 * 60
-@export var start_minutes: int = 18 * 60  # 6:00 AM
-@export var minutes_per_real_second: float = 10.0  # tune later, 1 originally
+@export var start_minutes: int = 6 * 60  # 6:00 AM
+@export var minutes_per_real_second: float = 2.0  # tune later, 1 originally
 
 @export var morning_start_minutes: int = 6 * 60
 

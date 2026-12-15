@@ -458,9 +458,6 @@ shape = SubResource("RectangleShape2D_dvr77")
 [node name="SpawnManager" type="Node" parent="."]
 script = ExtResource("37_xdkop")
 
-[node name="Bench" parent="." instance=ExtResource("39_ehdlx")]
-position = Vector2(277, 267)
-
 [node name="ToolWorld" parent="." instance=ExtResource("49_i157f")]
 world_id = "Town"
 ground_path = NodePath("../TileMaps/Ground")
@@ -498,4 +495,20 @@ position = Vector2(1005, 248)
 [node name="Bench2" parent="." instance=ExtResource("39_ehdlx")]
 position = Vector2(609, 230)
 
+[node name="FireflyLayer2" parent="." groups=["firefly_layer"] instance=ExtResource("15_j34sm")]
+position = Vector2(730, 651)
+
+[node name="FireflyZone" parent="FireflyLayer2" index="0"]
+position = Vector2(-141, -371)
+firefly_count = 4
+
+[node name="FireflyZone2" parent="FireflyLayer2" index="1"]
+position = Vector2(524, -96)
+firefly_count = 2
+
+[node name="FireflyZone3" parent="FireflyLayer2" index="2"]
+position = Vector2(152, -79)
+firefly_count = 4
+
 [editable path="Store"]
+[editable path="FireflyLayer2"]

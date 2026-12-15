@@ -1,11 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://dexrjrr1c8jfb"]
+[gd_scene load_steps=6 format=3 uid="uid://dexrjrr1c8jfb"]
 
 [ext_resource type="Script" uid="uid://cq2f6i4fxuiu1" path="res://scripts/ShopUI.gd" id="1_p8e25"]
 [ext_resource type="AudioStream" uid="uid://dn6qldyiomxpv" path="res://audio/sfx/sfx_money_01.WAV" id="2_hbhm7"]
 [ext_resource type="AudioStream" uid="uid://b3rk55uri4r3q" path="res://audio/sfx/sfx_money_02.WAV" id="3_n586u"]
 [ext_resource type="AudioStream" uid="uid://bnt8rhl1uc6c8" path="res://audio/sfx/sfx_money_03.WAV" id="4_cl8rv"]
+[ext_resource type="Texture2D" uid="uid://cl25phaqdd3lx" path="res://art/ui/shop/shelf_and_script.png" id="5_n586u"]
 
 [node name="ShopUI" type="CanvasLayer" groups=["shop_ui"]]
+layer = 10
 script = ExtResource("1_p8e25")
 buy_sounds = Array[AudioStream]([ExtResource("2_hbhm7"), ExtResource("3_n586u"), ExtResource("4_cl8rv")])
 visual_node_path = NodePath("Panel")
@@ -13,7 +15,7 @@ start_visible_in_game = false
 is_modal = true
 modal_overlay_id = "shop"
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="Panel" parent="."]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,13 +23,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ShopTexture" type="TextureRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -260.0
+offset_right = 520.0
+offset_bottom = 260.0
+mouse_filter = 2
+texture = ExtResource("5_n586u")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Margin" type="MarginContainer" parent="Panel"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -475.0
+offset_top = -300.0
+offset_right = 475.0
+offset_bottom = 220.0
 
 [node name="Root" type="VBoxContainer" parent="Panel/Margin"]
 layout_mode = 2
 
 [node name="HeaderRow" type="HBoxContainer" parent="Panel/Margin/Root"]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
 [node name="TitleLabel" type="Label" parent="Panel/Margin/Root/HeaderRow"]
@@ -35,39 +63,51 @@ layout_mode = 2
 text = "General Store"
 
 [node name="CloseButton" type="Button" parent="Panel/Margin/Root/HeaderRow"]
+custom_minimum_size = Vector2(75, 30)
 layout_mode = 2
+size_flags_vertical = 4
 text = "Close"
 
 [node name="BodyRow" type="HBoxContainer" parent="Panel/Margin/Root"]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 35
 
 [node name="LeftCol" type="VBoxContainer" parent="Panel/Margin/Root/BodyRow"]
-custom_minimum_size = Vector2(700, 0)
+custom_minimum_size = Vector2(565, 0)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.2
 
 [node name="ShopLabel" type="Label" parent="Panel/Margin/Root/BodyRow/LeftCol"]
 layout_mode = 2
 text = "For Sale"
 
 [node name="ShopScroll" type="ScrollContainer" parent="Panel/Margin/Root/BodyRow/LeftCol"]
-custom_minimum_size = Vector2(400, 400)
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
 [node name="ShopWrap" type="FlowContainer" parent="Panel/Margin/Root/BodyRow/LeftCol/ShopScroll"]
-custom_minimum_size = Vector2(700, 400)
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 32
 
 [node name="AddButton" type="Button" parent="Panel/Margin/Root/BodyRow/LeftCol"]
 layout_mode = 2
 text = "Add →"
 
 [node name="RightCol" type="VBoxContainer" parent="Panel/Margin/Root/BodyRow"]
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="CartLabel" type="Label" parent="Panel/Margin/Root/BodyRow/RightCol"]
 layout_mode = 2
-text = "Your Cart"
+theme_override_font_sizes/font_size = 20
+text = "Shopping List"
+horizontal_alignment = 1
 
 [node name="CartScroll" type="ScrollContainer" parent="Panel/Margin/Root/BodyRow/RightCol"]
 custom_minimum_size = Vector2(400, 400)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bvd5j6e6uh5s2"]
+[gd_scene load_steps=20 format=3 uid="uid://bvd5j6e6uh5s2"]
 
 [ext_resource type="Script" uid="uid://d03felsy8ryoe" path="res://scripts/ScrapbookOverlay.gd" id="1_egsh1"]
 [ext_resource type="Resource" uid="uid://er08n1epcbwo" path="res://data/scrapbook/maren_scrapbook.tres" id="2_cs6n4"]
@@ -6,6 +6,69 @@
 [ext_resource type="Resource" uid="uid://l35ih12duoyq" path="res://data/scrapbook/alder_scrapbook.tres" id="3_f87fj"]
 [ext_resource type="Resource" uid="uid://c4e0syijkm87f" path="res://data/scrapbook/tansy_scrapbook.tres" id="4_13on6"]
 [ext_resource type="Resource" uid="uid://bha642fs066k" path="res://data/scrapbook/ash_scrapbook.tres" id="6_p2dya"]
+[ext_resource type="Texture2D" uid="uid://bss5suqa42eue" path="res://art/ui/scrapbook/scrapbook-01.png" id="7_4tdmh"]
+[ext_resource type="Texture2D" uid="uid://b36uvadwyycj6" path="res://art/ui/scrapbook/scrapbook-02.png" id="8_h3fw8"]
+[ext_resource type="Texture2D" uid="uid://bf2cijucmwp22" path="res://art/ui/scrapbook/scrapbook-03.png" id="9_ffspu"]
+[ext_resource type="Texture2D" uid="uid://dgo5l4qampss2" path="res://art/ui/scrapbook/scrapbook-04.png" id="10_u6tex"]
+[ext_resource type="Texture2D" uid="uid://bmjmrhdq36e5x" path="res://art/ui/scrapbook/scrapbook-05.png" id="11_guirn"]
+[ext_resource type="Texture2D" uid="uid://bv5jdqpqcvdey" path="res://art/ui/scrapbook/scrapbook-06.png" id="12_rnwkn"]
+[ext_resource type="Texture2D" uid="uid://7wi4h10dcj3o" path="res://art/ui/scrapbook/scrapbook-07.png" id="13_1go18"]
+[ext_resource type="Texture2D" uid="uid://duoi0nv4lpqe5" path="res://art/ui/scrapbook/scrapbook-08.png" id="14_2cc14"]
+[ext_resource type="Texture2D" uid="uid://404mt08qrbe2" path="res://art/ui/scrapbook/scrapbook-09.png" id="15_3ad6r"]
+
+[sub_resource type="Animation" id="Animation_7cmj6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BookTexture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_4tdmh")]
+}
+
+[sub_resource type="Animation" id="Animation_24gdp"]
+resource_name = "flip_backward"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BookTexture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_4tdmh"), ExtResource("12_rnwkn"), ExtResource("13_1go18"), ExtResource("14_2cc14"), ExtResource("15_3ad6r"), ExtResource("7_4tdmh")]
+}
+
+[sub_resource type="Animation" id="Animation_c35bx"]
+resource_name = "flip_forward"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BookTexture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_4tdmh"), ExtResource("8_h3fw8"), ExtResource("9_ffspu"), ExtResource("10_u6tex"), ExtResource("11_guirn"), ExtResource("7_4tdmh")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1ejcq"]
+_data = {
+&"RESET": SubResource("Animation_7cmj6"),
+&"flip_backward": SubResource("Animation_24gdp"),
+&"flip_forward": SubResource("Animation_c35bx")
+}
 
 [node name="ScrapbookOverlay" type="CanvasLayer"]
 script = ExtResource("1_egsh1")
@@ -23,32 +86,62 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="BookTexture" type="TextureRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1000.0
+offset_top = -500.0
+offset_right = 1000.0
+offset_bottom = 500.0
+mouse_filter = 2
+texture = ExtResource("7_4tdmh")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="MarginContainer" type="MarginContainer" parent="Panel"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.532
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -230.0
+offset_right = 300.0
+offset_bottom = 145.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
 
 [node name="Root" type="VBoxContainer" parent="Panel/MarginContainer"]
 layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="HeaderRow" type="HBoxContainer" parent="Panel/MarginContainer/Root"]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="TitleLabel" type="Label" parent="Panel/MarginContainer/Root/HeaderRow"]
 layout_mode = 2
+size_flags_vertical = 1
+vertical_alignment = 1
 
 [node name="Spacer" type="Control" parent="Panel/MarginContainer/Root/HeaderRow"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="CloseButton" type="Button" parent="Panel/MarginContainer/Root/HeaderRow"]
+custom_minimum_size = Vector2(60, 28)
 layout_mode = 2
+size_flags_vertical = 4
 
 [node name="Label2" type="Label" parent="Panel/MarginContainer/Root/HeaderRow"]
 layout_mode = 2
@@ -75,8 +168,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/h_separation = 40
-theme_override_constants/v_separation = 20
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 6
 columns = 2
 
 [node name="CharacterView" type="Control" parent="Panel/MarginContainer/Root/Content"]
@@ -95,15 +188,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 24
 
 [node name="LeftPage" type="VBoxContainer" parent="Panel/MarginContainer/Root/Content/CharacterView/TwoPageRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Portrait" type="TextureRect" parent="Panel/MarginContainer/Root/Content/CharacterView/TwoPageRow/LeftPage"]
-custom_minimum_size = Vector2(220, 260)
+custom_minimum_size = Vector2(0, 95)
 layout_mode = 2
-expand_mode = 3
+expand_mode = 1
 stretch_mode = 5
 
 [node name="NameLabel" type="Label" parent="Panel/MarginContainer/Root/Content/CharacterView/TwoPageRow/LeftPage"]
@@ -114,10 +208,12 @@ layout_mode = 2
 
 [node name="SummaryLabel" type="RichTextLabel" parent="Panel/MarginContainer/Root/Content/CharacterView/TwoPageRow/LeftPage"]
 layout_mode = 2
-fit_content = true
+size_flags_vertical = 3
 
 [node name="BackToIndexButton" type="Button" parent="Panel/MarginContainer/Root/Content/CharacterView/TwoPageRow/LeftPage"]
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
+text = "Back To Index"
 
 [node name="RightPage" type="VBoxContainer" parent="Panel/MarginContainer/Root/Content/CharacterView/TwoPageRow"]
 layout_mode = 2
@@ -145,15 +241,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 24
 
 [node name="LeftPage" type="VBoxContainer" parent="Panel/MarginContainer/Root/Content/SectionView/TwoPageRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="MiniPortrait" type="TextureRect" parent="Panel/MarginContainer/Root/Content/SectionView/TwoPageRow/LeftPage"]
-custom_minimum_size = Vector2(100, 120)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-expand_mode = 3
+expand_mode = 1
 stretch_mode = 5
 
 [node name="SectionTitleLabel" type="Label" parent="Panel/MarginContainer/Root/Content/SectionView/TwoPageRow/LeftPage"]
@@ -169,7 +266,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="BackToCharacterButton" type="Button" parent="Panel/MarginContainer/Root/Content/SectionView/TwoPageRow/LeftPage"]
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
+text = "Back to Characters"
 
 [node name="RightPage" type="VBoxContainer" parent="Panel/MarginContainer/Root/Content/SectionView/TwoPageRow"]
 layout_mode = 2
@@ -183,4 +282,21 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="HintLabel" type="Label" parent="Panel/MarginContainer/Root"]
+custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
+size_flags_vertical = 1
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Panel"]
+libraries = {
+&"": SubResource("AnimationLibrary_1ejcq")
+}
+
+[node name="TransitionBlocker" type="Control" parent="Panel"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

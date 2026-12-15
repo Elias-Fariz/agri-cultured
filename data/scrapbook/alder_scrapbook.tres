@@ -29,8 +29,6 @@ portrait = ExtResource("1_fk04l")
 silhouette = ExtResource("4_fdwmy")
 met_flag = "scrapbook:met:mayor"
 glimpsed_flag = "scrapbook:glimpsed:mayor"
-summary = "Mayor Alder is the supposed mayor of this town.
-
-He comes across much more friendly and instead invites you in like a long-lost friend."
+summary = "Mayor Alder is the supposed mayor of this town."
 sections = Array[ExtResource("2_fk04l")]([SubResource("Resource_73bl1")])
 metadata/_custom_type_script = "uid://bvw41krsm8ol8"

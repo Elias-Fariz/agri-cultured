@@ -1,0 +1,113 @@
+[gd_scene load_steps=15 format=3 uid="uid://rkk3ooo0yvrv"]
+
+[ext_resource type="Script" uid="uid://2uxj6pqhiqq6" path="res://scripts/UIAnimationTest.gd" id="1_gphny"]
+[ext_resource type="Texture2D" uid="uid://bss5suqa42eue" path="res://art/ui/scrapbook/scrapbook-01.png" id="1_j6l5b"]
+[ext_resource type="Texture2D" uid="uid://b36uvadwyycj6" path="res://art/ui/scrapbook/scrapbook-02.png" id="2_4q3uy"]
+[ext_resource type="Texture2D" uid="uid://bf2cijucmwp22" path="res://art/ui/scrapbook/scrapbook-03.png" id="3_gphny"]
+[ext_resource type="Texture2D" uid="uid://dgo5l4qampss2" path="res://art/ui/scrapbook/scrapbook-04.png" id="4_s7wog"]
+[ext_resource type="Texture2D" uid="uid://bmjmrhdq36e5x" path="res://art/ui/scrapbook/scrapbook-05.png" id="5_d5q82"]
+[ext_resource type="Texture2D" uid="uid://bv5jdqpqcvdey" path="res://art/ui/scrapbook/scrapbook-06.png" id="6_8gv7y"]
+[ext_resource type="Texture2D" uid="uid://7wi4h10dcj3o" path="res://art/ui/scrapbook/scrapbook-07.png" id="7_sfmqa"]
+[ext_resource type="Texture2D" uid="uid://duoi0nv4lpqe5" path="res://art/ui/scrapbook/scrapbook-08.png" id="8_jrvnp"]
+[ext_resource type="Texture2D" uid="uid://404mt08qrbe2" path="res://art/ui/scrapbook/scrapbook-09.png" id="9_yxg5w"]
+
+[sub_resource type="Animation" id="Animation_c35bx"]
+resource_name = "flip_forward"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BookTexture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_j6l5b"), ExtResource("2_4q3uy"), ExtResource("3_gphny"), ExtResource("4_s7wog"), ExtResource("5_d5q82"), ExtResource("1_j6l5b")]
+}
+
+[sub_resource type="Animation" id="Animation_7cmj6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BookTexture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_j6l5b")]
+}
+
+[sub_resource type="Animation" id="Animation_24gdp"]
+resource_name = "flip_backward"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BookTexture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_j6l5b"), ExtResource("6_8gv7y"), ExtResource("7_sfmqa"), ExtResource("8_jrvnp"), ExtResource("9_yxg5w"), ExtResource("1_j6l5b")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1ejcq"]
+_data = {
+&"RESET": SubResource("Animation_7cmj6"),
+&"flip_backward": SubResource("Animation_24gdp"),
+&"flip_forward": SubResource("Animation_c35bx")
+}
+
+[node name="UIAnimationTest" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gphny")
+
+[node name="BookTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_j6l5b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ForwardButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_right = 8.0
+grow_vertical = 0
+text = "Flip Forward"
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Flip Back"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1ejcq")
+}

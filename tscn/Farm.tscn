@@ -346,4 +346,4 @@ position = Vector2(-235, 157)
 [node name="DayNightModulate" parent="." instance=ExtResource("64_uvnem")]
 
 [node name="Bench" parent="." instance=ExtResource("64_j8ikv")]
-position = Vector2(-93, 162)
+position = Vector2(158, 151)
